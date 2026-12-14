@@ -6,7 +6,7 @@
     "api/index.js": { "maxDuration": 120 }
   },
   "rewrites": [
-    { "source": "/join/:code", "destination": "/join.html" }
+    { "source": "/join/:code", "destination": "/join" }
   ],
   "headers": [
     {
