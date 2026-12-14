@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>主辦人管理頁｜AI 聖誕派對主持人</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" id="brand">AI 聖誕派對主持人</a>
+    <span class="spacer"></span>
+    <span class="event-title" id="evName"></span>
+  </div>
+</header>
+<section class="countdown-band" id="band"></section>
+<main>
+  <div class="wrap">
+    <div id="loading" class="panel">載入中…</div>
+    <div id="app" hidden>
+      <section class="panel" id="next"></section>
+      <section class="panel" id="mc" hidden></section>
+      <section class="panel">
+        <h2>參加者</h2>
+        <p class="muted">為了保密，主辦人只看得到每個人的進度，看不到填寫內容、配對結果和聊天內容。</p>
+        <ul class="people" id="people"></ul>
+      </section>
+      <section class="panel">
+        <h2>邀請朋友</h2>
+        <p>活動代碼 <strong class="big-code" id="code" style="font-size:1.6rem;display:inline-block;margin-left:8px"></strong></p>
+        <div class="copy"><input id="invite" readonly aria-label="邀請連結"><button class="btn small" data-copy="invite">複製邀請連結</button></div>
+        <div class="notice danger" style="margin-top:14px"><p>這一頁的網址是主辦人管理連結，等於密碼，不要貼到群組。</p></div>
+      </section>
+      <form class="panel" id="settings" novalidate>
+        <h2>活動設定</h2>
+        <p class="muted" id="settingsNote"></p>
+        <label class="field"><span>活動名稱</span><input type="text" name="name" maxlength="60"></label>
+        <div class="two">
+          <label class="field"><span>填寫截止時間</span><input type="datetime-local" name="deadlineAt"></label>
+          <label class="field"><span>活動開始時間</span><input type="datetime-local" name="startsAt"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>禮物金額下限（元）</span><input type="number" name="budgetMin" min="0" step="50"></label>
+          <label class="field"><span>禮物金額上限（元）</span><input type="number" name="budgetMax" min="1" step="50"></label>
+        </div>
+        <label class="field"><span>會議連結</span><input type="url" name="meetUrl" placeholder="https://meet.google.com/xxx-xxxx-xxx">
+          <span class="hint">換連結後，大家重新整理頁面就會拿到新的。</span></label>
+        <button class="btn primary" type="submit" id="saveSettings">儲存設定</button>
+      </form>
+    </div>
+  </div>
+</main>
+<script type="module" src="/js/host.js"></script>
+</body>
+</html>

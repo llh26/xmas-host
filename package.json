@@ -1,0 +1,19 @@
+{
+  "name": "xmas-ai-host",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 聖誕派對主持人：免註冊的交換禮物＋近況分享網站",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "test": "node scripts/test-draw.js && node scripts/test-flow.js",
+    "test:draw": "node scripts/test-draw.js",
+    "test:flow": "node scripts/test-flow.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}

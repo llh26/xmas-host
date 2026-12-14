@@ -1,0 +1,315 @@
+/* AI 聖誕派對主持人 — 松林夜色＋冬青紅＋燭光金，線索卡做成禮物吊牌 */
+:root {
+  --ink: #1d2a24;          /* 文字 */
+  --ink-2: #34463d;
+  --night: #0f3a2b;        /* 深色區塊：松林夜色 */
+  --night-2: #0a2c20;
+  --muted: #5a6b62;
+  --line: #d6dfd7;
+  --snow: #f3f6f1;
+  --paper: #ffffff;
+  --holly: #c0262f;
+  --holly-dark: #9a1c24;
+  --pine: #2b6a4c;
+  --pine-soft: #e2efe6;
+  --gold: #a87717;
+  --gold-light: #f2c75c;
+  --tag: #fbf5e6;
+  --warn-soft: #fbe9e9;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --sans: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --r-sm: 6px;
+  --r-md: 12px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--snow);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%232b6a4c' stroke-opacity='.07' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate(35 35)'%3E%3Cpath d='M0-12V12M-10.4-6 10.4 6M-10.4 6 10.4-6M-3-9.5 0-6.5 3-9.5M-3 9.5 0 6.5 3 9.5'/%3E%3C/g%3E%3Cg transform='translate(105 100) scale(.7)'%3E%3Cpath d='M0-12V12M-10.4-6 10.4 6M-10.4 6 10.4-6M-3-9.5 0-6.5 3-9.5M-3 9.5 0 6.5 3 9.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color: var(--ink);
+  font: 16px/1.7 var(--sans);
+}
+h1, h2, h3 { font-family: var(--serif); line-height: 1.3; margin: 0 0 .5em; font-weight: 700; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 2.9rem); letter-spacing: .01em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.12rem; }
+p { margin: 0 0 1em; }
+a { color: var(--holly-dark); }
+small, .muted { color: var(--muted); }
+.muted { font-size: .94rem; }
+:focus-visible { outline: 3px solid #d9a52b; outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.wrap.wide { max-width: 1040px; }
+
+/* ── 頂部 ── */
+.topbar {
+  position: relative;
+  z-index: 5;
+  background: var(--night);
+  color: #e6efe8;
+  padding: 14px 0 30px;
+}
+.topbar .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { color: #fff; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.brand svg { width: 22px; height: 22px; }
+.topbar .spacer { flex: 1; }
+.event-title { font-family: var(--serif); font-size: 1.05rem; color: #fff; }
+
+/* ── 倒數 ── */
+.countdown-band { position: relative; background: var(--night); color: #fff; padding: 18px 0 30px; overflow: hidden; }
+.countdown-band .wrap { position: relative; z-index: 1; }
+.countdown-band .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.countdown-label { color: #b8cdbf; font-size: .95rem; margin-bottom: 8px; }
+.countdown { font-family: var(--serif); font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1; display: flex; gap: 10px; }
+/* 倒數做成降臨曆小卡 */
+.cd-cell {
+  display: flex; flex-direction: column; align-items: center; min-width: 3.1em;
+  background: var(--tag); color: var(--holly); border-radius: 6px; padding: 8px 6px 6px;
+  border-top: 5px solid var(--gold-light);
+  box-shadow: 0 3px 0 rgba(0,0,0,.25);
+  font-variant-numeric: tabular-nums; font-weight: 700;
+}
+.cd-cell:nth-child(even) { border-top-color: #e04a52; }
+.cd-cell .u { font-family: var(--sans); font-size: .78rem; color: var(--ink-2); font-weight: 600; margin-top: 4px; }
+
+/* ── 按鈕 ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 1rem/1.2 var(--sans);
+  padding: 12px 20px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 46px;
+}
+.btn:hover { background: #f4f6f9; }
+.btn.primary { background: var(--holly); border-color: var(--holly); color: #fff; }
+.btn.primary:hover { background: var(--holly-dark); border-color: var(--holly-dark); }
+.btn.ghost-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.btn.ghost-light:hover { background: rgba(255,255,255,.08); }
+.btn.small { padding: 7px 12px; min-height: 36px; font-size: .92rem; }
+.btn.link { border: 0; background: none; padding: 4px 0; min-height: 0; color: var(--holly-dark); text-decoration: underline; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn .spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ── 區塊 ── */
+main { padding: 28px 0 80px; }
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.panel > h2:first-child, .panel > h3:first-child { margin-top: 0; }
+.notice {
+  border-left: 4px solid var(--gold);
+  background: var(--tag);
+  padding: 12px 16px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  margin: 0 0 16px;
+  font-size: .95rem;
+}
+.notice.danger { border-color: var(--holly); background: var(--warn-soft); }
+.notice.ok { border-color: var(--pine); background: var(--pine-soft); }
+.notice p:last-child { margin: 0; }
+
+/* ── 表單 ── */
+label.field { display: block; margin-bottom: 18px; }
+.field > span { display: block; font-weight: 600; margin-bottom: 6px; }
+.field > span .req { color: var(--holly); font-weight: 600; margin-left: 4px; }
+.field .hint { display: block; color: var(--muted); font-size: .88rem; margin-top: 4px; }
+input[type=text], input[type=url], input[type=number], input[type=datetime-local], textarea, select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--pine); outline: none; box-shadow: 0 0 0 3px rgba(43,106,76,.2); }
+textarea { min-height: 84px; resize: vertical; }
+input:disabled, textarea:disabled, select:disabled { background: #f3f5f8; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: .95rem; margin: -8px 0 18px; }
+.check input { margin-top: 6px; }
+fieldset { border: 0; padding: 0; margin: 0 0 8px; }
+legend { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; margin-bottom: 4px; padding: 0; }
+.who-sees { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
+
+/* ── 可複製的連結 ── */
+.copy { display: flex; gap: 8px; margin-bottom: 8px; }
+.copy input { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88rem; }
+.big-code { font-family: var(--serif); font-size: 2.6rem; letter-spacing: .18em; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
+
+/* ── 分頁 ── */
+.tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); margin-bottom: 22px; overflow-x: auto; scrollbar-width: none; }
+.tabs button {
+  position: relative;
+  font: 600 .98rem var(--sans);
+  background: none; border: 0; padding: 10px 14px; color: var(--muted); cursor: pointer; white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -1.5px;
+}
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--holly); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--holly); margin-left: 6px; vertical-align: 2px; }
+
+/* ── 清單 ── */
+.people { list-style: none; padding: 0; margin: 0; }
+.people li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.people li:last-child { border-bottom: 0; }
+.people .name { flex: 1; font-weight: 600; }
+.badge { font-size: .82rem; padding: 2px 10px; border-radius: 99px; background: #eef1f5; color: var(--muted); white-space: nowrap; }
+.badge.ok { background: var(--pine-soft); color: var(--pine); }
+.badge.warn { background: var(--warn-soft); color: var(--holly-dark); }
+
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 560px) { dl.facts { grid-template-columns: 1fr; gap: 0; } dl.facts dd { margin-bottom: 10px; } }
+
+/* ── 禮物建議 ── */
+.ideas { display: grid; gap: 12px; }
+.idea { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; }
+.idea h4 { margin: 0 0 2px; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 12px; }
+.idea .price { font-family: var(--serif); color: var(--pine); white-space: nowrap; }
+.idea p { margin: 0 0 6px; color: var(--ink-2); }
+.idea .shop { font-size: .9rem; }
+.idea .shop a { margin-right: 12px; }
+
+/* ── 禮物吊牌（線索卡） ── */
+.tags { display: grid; gap: 22px; padding: 8px 0 4px; }
+.tag {
+  --rot: 0deg;
+  position: relative;
+  background: var(--tag);
+  border: 1.5px solid #d8c9a3;
+  padding: 18px 20px 18px 54px;
+  clip-path: polygon(30px 0, 100% 0, 100% 100%, 30px 100%, 0 50%);
+  transform: rotate(var(--rot));
+  min-height: 86px;
+}
+.tag::before { /* 打洞 */
+  content: ""; position: absolute; left: 20px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 50%; background: var(--snow); box-shadow: inset 0 0 0 1.5px #c8b588;
+}
+.tag .lvl { display: block; font-size: .82rem; color: var(--gold); font-weight: 600; margin-bottom: 2px; }
+.tag .txt { font-family: var(--serif); font-size: 1.1rem; line-height: 1.55; }
+.tag textarea { background: transparent; border: 1px dashed #cdbb8f; font-family: var(--serif); font-size: 1.05rem; min-height: 64px; field-sizing: content; }
+@media (max-width: 560px) {
+  .tag { padding: 16px 14px 16px 40px; clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); }
+  .tag::before { left: 13px; width: 12px; height: 12px; margin-top: -6px; }
+  .tag textarea { min-height: 104px; }
+}
+.tags .tag:nth-child(1) { --rot: -.6deg; }
+.tags .tag:nth-child(2) { --rot: .5deg; }
+.tags .tag:nth-child(3) { --rot: -.3deg; }
+
+details.log { margin-top: 14px; font-size: .93rem; }
+details.log summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
+.round { border-left: 3px solid var(--line); padding: 6px 0 6px 14px; margin: 12px 0; }
+.round ol { margin: 4px 0; padding-left: 22px; }
+.verdict { font-weight: 600; }
+.verdict.pass { color: var(--pine); }
+.verdict.fail { color: var(--holly-dark); }
+
+/* ── 聊天室 ── */
+.chat { display: flex; flex-direction: column; height: min(62vh, 560px); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
+.chat-head { padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 78%; padding: 8px 12px; border-radius: 14px; background: #eef1f5; align-self: flex-start; white-space: pre-wrap; word-break: break-word; }
+.msg.mine { background: var(--pine); color: #fff; align-self: flex-end; }
+.msg time { display: block; font-size: .75rem; opacity: .65; margin-top: 2px; }
+.chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+.chat-form textarea { min-height: 44px; height: 44px; }
+.room-switch { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.room-switch button[aria-pressed=true] { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+/* ── 首頁 ── */
+.hero {
+  position: relative; background: var(--night); color: #fff; padding: 40px 0 150px; overflow: hidden;
+}
+/* 底部的松樹林與雪地 */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; z-index: 0; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='40' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C150 4 300 36 450 18 S750 8 900 22 S1100 30 1200 16 V40 H0Z' fill='%23f3f6f1'/%3E%3C/svg%3E") bottom / 100% 40px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='110' viewBox='0 0 240 110'%3E%3Cg fill='%23164d3a'%3E%3Cpath d='M30 20 52 60H42L62 95H-2L18 60H8Z'/%3E%3Cpath d='M110 0 140 52H126L152 100H68L94 52H80Z'/%3E%3Cpath d='M190 30 210 66H201L220 100H160L179 66H170Z'/%3E%3C/g%3E%3Cg fill='%231b5a44'%3E%3Cpath d='M70 50 84 76H77L90 104H50L63 76H56Z'/%3E%3Cpath d='M235 44 251 72H243L257 104H213L227 72H219Z'/%3E%3C/g%3E%3C/svg%3E") bottom 20px left / 240px 110px repeat-x;
+}
+.hero .wrap { position: relative; z-index: 1; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.hero p.lead { color: #cfe0d4; font-size: 1.08rem; max-width: 34em; }
+.hero .tags .tag { color: var(--ink); }
+.hero .tags .tag::before { background: var(--night); }
+.hero .string { position: relative; }
+@media (max-width: 760px) { .hero .wrap { grid-template-columns: 1fr; } }
+.join-inline { display: flex; gap: 8px; margin-top: 14px; max-width: 360px; }
+.join-inline input { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); font-family: var(--serif); font-size: 2rem; color: var(--holly); display: block; line-height: 1; margin-bottom: 6px; }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+
+/* ── Toast ── */
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; display: grid; gap: 8px; width: min(92vw, 440px); }
+.toast { background: var(--night); color: #fff; padding: 12px 16px; border-radius: var(--r-sm); box-shadow: 0 6px 24px rgba(28,38,56,.25); }
+.toast.err { background: var(--holly-dark); }
+
+.footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 24px 0 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ───────────── 聖誕裝飾 ───────────── */
+/* 頂部的燈串 */
+.lights {
+  position: absolute; left: 0; right: 0; bottom: -14px; height: 34px; pointer-events: none; z-index: 6;
+  display: flex; justify-content: center; overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16' viewBox='0 0 44 16'%3E%3Cpath d='M0 2 Q22 18 44 2' fill='none' stroke='%23284a3b' stroke-width='2'/%3E%3C/svg%3E") top center / 44px 16px repeat-x;
+}
+.lights i {
+  position: relative; flex: 0 0 44px; height: 34px;
+}
+.lights i::before { /* 燈座 */
+  content: ""; position: absolute; left: 50%; top: 8px; width: 6px; height: 5px; margin-left: -3px; background: #3c5a4b; border-radius: 1px;
+}
+.lights i::after { /* 燈泡 */
+  content: ""; position: absolute; left: 50%; top: 12px; width: 10px; height: 15px; margin-left: -5px;
+  border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+  background: var(--c); box-shadow: 0 0 10px 2px var(--c);
+  animation: twinkle 2.6s ease-in-out infinite; animation-delay: var(--d);
+}
+.lights i:nth-child(4n+1) { --c: #ff4d55; }
+.lights i:nth-child(4n+2) { --c: #ffd35c; }
+.lights i:nth-child(4n+3) { --c: #5fe08f; }
+.lights i:nth-child(4n+4) { --c: #6cc4ff; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; box-shadow: 0 0 3px 0 var(--c); } }
+
+/* 下雪 */
+canvas.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* 區塊標題前的冬青 */
+.panel > h2:first-child::before, .panel > h1:first-child::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .35em; vertical-align: -.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M15 17C11 9 4 9 2 11c3 1 2 4 5 4-2 2-1 4 1 5 1-2 4-2 5-1-1-2 0-3 2-2z' fill='%232b6a4c'/%3E%3Cpath d='M17 17c4-8 11-8 13-6-3 1-2 4-5 4 2 2 1 4-1 5-1-2-4-2-5-1 1-2 0-3-2-2z' fill='%23357f5c'/%3E%3Ccircle cx='13' cy='19' r='3.2' fill='%23c0262f'/%3E%3Ccircle cx='19' cy='19.5' r='3.2' fill='%23d9343d'/%3E%3Ccircle cx='16' cy='23.5' r='3.2' fill='%23b01f28'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.panel { border-top: 4px solid var(--holly); }
+.tabs button[aria-selected=true] { border-bottom-color: var(--holly); }
+
+/* 揭曉 Santa 的彩帶 */
+canvas.burst { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lights i::after { animation: none; }
+}

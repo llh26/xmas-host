@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>發起活動｜AI 聖誕派對主持人</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/" id="brand">AI 聖誕派對主持人</a></div></header>
+<main>
+  <div class="wrap">
+    <form class="panel" id="form" novalidate>
+      <h1>發起活動</h1>
+      <p class="muted">時間都以台灣時間計算。建立後可以在管理頁修改，抽籤前都能改。</p>
+      <label class="field"><span>活動名稱<span class="req">*</span></span>
+        <input type="text" name="name" maxlength="60" required placeholder="例如：資管三甲聖誕聚">
+      </label>
+      <div class="two">
+        <label class="field"><span>填寫截止時間<span class="req">*</span></span>
+          <input type="datetime-local" name="deadlineAt" required>
+          <span class="hint">截止後不能再加入或修改資料，主辦人才能抽籤。禮物要寄送的話，建議留一到兩週。</span>
+        </label>
+        <label class="field"><span>活動開始時間<span class="req">*</span></span>
+          <input type="datetime-local" name="startsAt" required>
+        </label>
+      </div>
+      <div class="two">
+        <label class="field"><span>禮物金額下限（元）<span class="req">*</span></span>
+          <input type="number" name="budgetMin" min="0" step="50" value="300" required>
+        </label>
+        <label class="field"><span>禮物金額上限（元）<span class="req">*</span></span>
+          <input type="number" name="budgetMax" min="1" step="50" value="500" required>
+        </label>
+      </div>
+      <label class="field"><span>會議連結</span>
+        <input type="url" name="meetUrl" placeholder="https://meet.google.com/xxx-xxxx-xxx">
+        <span class="hint">可以之後再補。所有人的頁面都會出現「加入會議」按鈕。</span>
+      </label>
+      <button class="btn primary" type="submit" id="submit">建立活動</button>
+    </form>
+
+    <section class="panel" id="done" hidden>
+      <h1>活動建立好了</h1>
+      <p>活動代碼</p>
+      <div class="big-code" id="code"></div>
+
+      <h3>邀請連結（貼到群組）</h3>
+      <div class="copy"><input id="invite" readonly><button class="btn small" data-copy="invite" type="button">複製</button></div>
+      <p class="muted">朋友點開就會直接進到輸入暱稱的畫面。</p>
+
+      <h3>你的主辦人管理連結</h3>
+      <div class="copy"><input id="hostLink" readonly><button class="btn small" data-copy="hostLink" type="button">複製</button></div>
+      <div class="notice danger"><p><strong>管理連結等於密碼，請存好、不要貼到群組。</strong>已經記在這台瀏覽器裡；換裝置時要用這個連結才能回到管理頁。</p></div>
+      <a class="btn primary" id="goHost">前往管理頁</a>
+    </section>
+  </div>
+</main>
+<script type="module">
+import { $, api, busy, toast, fromLocalInput, toLocalInput, rememberEvent, linkFor, wireCopy, BRAND_SVG } from '/js/common.js';
+$('#brand').insertAdjacentHTML('afterbegin', BRAND_SVG);
+const f = $('#form');
+
+// 預設：今年 12/25 晚上 8 點開始，前一週截止
+(() => {
+  const y = new Date().getFullYear();
+  let start = Date.parse(`${y}-12-25T20:00:00+08:00`);
+  if (start < Date.now() + 2 * 86400_000) start = Date.now() + 14 * 86400_000;
+  let deadline = start - 7 * 86400_000;
+  if (deadline < Date.now() + 86400_000) deadline = Date.now() + 2 * 86400_000;
+  f.startsAt.value = toLocalInput(new Date(start).toISOString());
+  f.deadlineAt.value = toLocalInput(new Date(deadline).toISOString()).slice(0, 11) + '23:59';
+})();
+
+f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!f.name.value.trim()) { toast('請輸入活動名稱', { error: true }); f.name.focus(); return; }
+  busy($('#submit'), async () => {
+    const r = await api('createEvent', {
+      name: f.name.value,
+      startsAt: fromLocalInput(f.startsAt.value),
+      deadlineAt: fromLocalInput(f.deadlineAt.value),
+      budgetMin: f.budgetMin.value,
+      budgetMax: f.budgetMax.value,
+      meetUrl: f.meetUrl.value.trim(),
+    });
+    rememberEvent({ role: 'host', token: r.hostToken, code: r.code, name: r.event.name });
+    $('#code').textContent = r.code;
+    $('#invite').value = `${location.origin}/join/${r.code}`;
+    $('#hostLink').value = linkFor('host', r.hostToken);
+    $('#goHost').href = `/host#${r.hostToken}`;
+    f.hidden = true;
+    $('#done').hidden = false;
+    window.scrollTo(0, 0);
+  }, '建立中…');
+});
+wireCopy();
+</script>
+</body>
+</html>

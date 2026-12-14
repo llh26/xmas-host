@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI 聖誕派對主持人</title>
+<meta name="description" content="免註冊的聖誕交換禮物與近況分享網站：保密抽籤、AI 禮物建議、神秘線索卡、主持串場詞。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap"><a class="brand" href="/" id="brand">AI 聖誕派對主持人</a></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>今年聖誕，<br>猜猜誰是你的 Santa</h1>
+      <p class="lead">十人左右的朋友聚會，從抽籤、挑禮物、拆禮物猜 Santa 到輪流報告近況，全部在這裡完成。不用註冊，連主辦人也不知道誰抽到誰。</p>
+      <div class="row">
+        <a class="btn primary" href="/create">發起活動</a>
+        <button class="btn ghost-light" id="showJoin" aria-expanded="false" aria-controls="joinForm">加入活動</button>
+      </div>
+      <form class="join-inline" id="joinForm" hidden>
+        <label class="sr" for="code" style="position:absolute;left:-9999px">活動代碼</label>
+        <input id="code" type="text" placeholder="活動代碼" maxlength="8" autocomplete="off" required>
+        <button class="btn primary" type="submit">加入</button>
+      </form>
+    </div>
+    <div class="tags" aria-label="神秘線索卡範例">
+      <div class="tag"><span class="lvl">線索一・最難</span><span class="txt">這位 Santa 今年像一台慢慢暖機的老電腦，開機很久，跑起來很穩。</span></div>
+      <div class="tag"><span class="lvl">線索二</span><span class="txt">如果把今年拍成電影，片名大概和「早起」有關。</span></div>
+      <div class="tag"><span class="lvl">線索三・最容易</span><span class="txt">這位 Santa 的週末行事曆，被山佔滿了。</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <section class="panel" id="mine" hidden>
+      <h2>你在這台裝置上的活動</h2>
+      <ul class="people" id="mineList"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>活動怎麼進行</h2>
+      <ol class="steps">
+        <li><h3>填資料</h3><p class="muted">主辦人建立活動、分享邀請連結。每個人填興趣、願望清單、雷區，還有一段今年的自己。</p></li>
+        <li><h3>抽籤與準備</h3><p class="muted">截止後主辦人按下抽籤。你會看到自己抽到誰、AI 禮物建議，並做一張不會洩漏身分的線索卡。</p></li>
+        <li><h3>活動當天</h3><p class="muted">主辦人分享主持頁：AI 串場介紹每個人上台報告，拆禮物時一條一條揭曉線索，猜猜是誰送的。</p></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<p class="footer">AI 內容由 Groq 生成。請不要在任何欄位填寫地址、電話或真實姓名。</p>
+
+<script type="module">
+import { $, esc, savedEvents, BRAND_SVG } from '/js/common.js';
+import { snow } from '/js/festive.js';
+snow($('.hero'));
+$('#brand').insertAdjacentHTML('afterbegin', BRAND_SVG);
+
+const btn = $('#showJoin'), form = $('#joinForm');
+btn.addEventListener('click', () => {
+  form.hidden = !form.hidden;
+  btn.setAttribute('aria-expanded', String(!form.hidden));
+  if (!form.hidden) $('#code').focus();
+});
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const code = $('#code').value.trim().toUpperCase();
+  if (code) location.href = `/join/${encodeURIComponent(code)}`;
+});
+
+const list = savedEvents();
+if (list.length) {
+  $('#mine').hidden = false;
+  $('#mineList').innerHTML = list.map((e) => `
+    <li>
+      <span class="name">${esc(e.name || e.code)}</span>
+      <span class="badge${e.role === 'host' ? ' ok' : ''}">${e.role === 'host' ? '主辦人' : esc(e.nickname || '參加者')}</span>
+      <a class="btn small" href="/${e.role === 'host' ? 'host' : 'me'}#${encodeURIComponent(e.token)}">打開</a>
+    </li>`).join('');
+}
+</script>
+</body>
+</html>

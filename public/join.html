@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>加入活動｜AI 聖誕派對主持人</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/" id="brand">AI 聖誕派對主持人</a></div></header>
+<main>
+  <div class="wrap">
+    <form class="panel" id="codeForm" hidden>
+      <h1>加入活動</h1>
+      <label class="field"><span>活動代碼</span>
+        <input type="text" name="code" maxlength="8" autocomplete="off" required style="text-transform:uppercase;letter-spacing:.12em">
+      </label>
+      <button class="btn primary" type="submit">下一步</button>
+    </form>
+
+    <form class="panel" id="nickForm" hidden>
+      <p class="muted" id="evMeta"></p>
+      <h1 id="evName"></h1>
+      <div id="already"></div>
+      <label class="field"><span>你的暱稱</span>
+        <input type="text" name="nickname" maxlength="20" required placeholder="大家平常怎麼叫你">
+        <span class="hint">拆禮物時大家會用暱稱猜 Santa，請用朋友認得出來的名字。</span>
+      </label>
+      <button class="btn primary" type="submit" id="joinBtn">加入</button>
+    </form>
+
+    <section class="panel" id="closed" hidden>
+      <h1 id="closedName"></h1>
+      <div class="notice danger"><p>已經過了填寫截止時間，不能再加入了。如果你已經加入過，請打開自己的專屬連結。</p></div>
+      <a class="btn" href="/">回首頁</a>
+    </section>
+
+    <section class="panel" id="done" hidden>
+      <h1>加入成功</h1>
+      <p>這是只屬於你的專屬連結。之後用它打開，就會回到你的頁面，換手機或電腦也一樣。</p>
+      <div class="copy"><input id="myLink" readonly><button class="btn small" type="button" data-copy="myLink">複製</button></div>
+      <div class="notice danger"><p><strong>專屬連結等於密碼，請不要轉貼給別人。</strong>建議現在就存到自己的記事本或傳給自己。</p></div>
+      <a class="btn primary" id="goMe">開始填資料</a>
+    </section>
+  </div>
+</main>
+<script type="module">
+import { $, api, busy, esc, toast, fmtTime, savedEvents, rememberEvent, linkFor, wireCopy, BRAND_SVG } from '/js/common.js';
+$('#brand').insertAdjacentHTML('afterbegin', BRAND_SVG);
+wireCopy();
+
+const fromPath = decodeURIComponent(location.pathname.split('/join/')[1] || '').replace(/\/$/, '');
+const params = new URLSearchParams(location.search);
+let code = (fromPath || params.get('code') || '').toUpperCase();
+
+async function loadEvent() {
+  try {
+    const r = await api('eventByCode', { code });
+    const ev = r.event;
+    if (!r.canJoin) {
+      $('#closedName').textContent = ev.name;
+      $('#closed').hidden = false; $('#codeForm').hidden = true; $('#nickForm').hidden = true;
+      return;
+    }
+    $('#evName').textContent = ev.name;
+    $('#evMeta').textContent = `活動 ${fmtTime(ev.startsAt)}・填寫截止 ${fmtTime(ev.deadlineAt)}・禮物 ${ev.budgetMin}～${ev.budgetMax} 元・已有 ${r.count} 人加入`;
+    const mine = savedEvents().find((e) => e.code === ev.code && e.role === 'guest');
+    if (mine) {
+      $('#already').innerHTML = `<div class="notice ok"><p>這台裝置已經用「${esc(mine.nickname)}」加入過了。<a href="/me#${encodeURIComponent(mine.token)}">回到我的頁面</a></p></div>`;
+    }
+    $('#codeForm').hidden = true;
+    $('#nickForm').hidden = false;
+    $('#nickForm').nickname.focus();
+  } catch (e) {
+    toast(e.message, { error: true });
+    $('#codeForm').hidden = false;
+  }
+}
+
+$('#codeForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  code = e.target.code.value.trim().toUpperCase();
+  if (code) { history.replaceState(null, '', `/join/${code}`); loadEvent(); }
+});
+
+$('#nickForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nickname = e.target.nickname.value.trim();
+  if (!nickname) { toast('請輸入暱稱', { error: true }); return; }
+  busy($('#joinBtn'), async () => {
+    const r = await api('join', { code, nickname });
+    rememberEvent({ role: 'guest', token: r.token, code: r.event.code, name: r.event.name, nickname });
+    $('#myLink').value = linkFor('me', r.token);
+    $('#goMe').href = `/me#${r.token}`;
+    $('#nickForm').hidden = true;
+    $('#done').hidden = false;
+  }, '加入中…');
+});
+
+if (code) { $('#codeForm').code.value = code; loadEvent(); }
+else $('#codeForm').hidden = false;
+</script>
+</body>
+</html>

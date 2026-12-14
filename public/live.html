@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>主持頁｜AI 聖誕派對主持人</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  html, body { height: 100%; }
+  body { background: var(--night); color: #eef5ef; display: flex; flex-direction: column; overflow: hidden; }
+  .bar { position: relative; z-index: 5; background: var(--night-2); padding-bottom: 26px !important; display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.1); flex-wrap: wrap; }
+  .bar .title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; margin-right: 8px; }
+  .seg { display: flex; border: 1.5px solid rgba(255,255,255,.4); border-radius: var(--r-sm); overflow: hidden; }
+  .seg button { background: none; color: #fff; border: 0; padding: 8px 16px; font: 600 .95rem var(--sans); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--gold-light); color: var(--night-2); }
+  .bar .spacer { flex: 1; }
+  .rehearsal { background: #e7eee9; color: var(--ink); font-weight: 600; font-size: .85rem; padding: 3px 10px; border-radius: 99px; }
+  .layout { flex: 1; display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
+  .rail { position: relative; z-index: 2; background: rgba(0,0,0,.12); border-right: 1px solid rgba(255,255,255,.1); overflow-y: auto; padding: 14px 10px; }
+  .rail ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .rail li button {
+    counter-increment: n; width: 100%; text-align: left; background: none; border: 0; color: #cfe0d4;
+    font: 1rem var(--sans); padding: 8px 10px; border-radius: var(--r-sm); cursor: pointer; display: flex; gap: 10px;
+  }
+  .rail li button::before { content: counter(n); font-family: var(--serif); color: #7fa190; width: 1.4em; text-align: right; }
+  .rail li button[aria-current=true] { background: rgba(242,199,92,.16); color: #fff; font-weight: 600; }
+  .rail li button[aria-current=true]::before { color: var(--gold-light); }
+  .rail .rail-actions { padding: 14px 10px 0; }
+  .stage { position: relative; overflow: auto; z-index: 1; padding: 40px clamp(20px, 5vw, 72px); display: flex; flex-direction: column; }
+  .who-small { color: #a9c7b6; font-size: 1rem; margin-bottom: 10px; }
+  .mc { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.55; max-width: 26em; font-weight: 600; margin: 0 0 32px; }
+  .presenter { font-family: var(--serif); font-weight: 900; font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin: 0 0 32px; color: #fff; text-shadow: 0 0 28px rgba(242,199,92,.35); }
+  .stage .btn { border-color: rgba(255,255,255,.6); background: transparent; color: #fff; }
+  .stage .btn:hover { background: rgba(255,255,255,.08); }
+  .stage .btn.primary { background: var(--holly); border-color: var(--holly); }
+  .stage .hint { color: #94b5a3; font-size: .9rem; margin-top: 16px; }
+  .slides { position: absolute; inset: 0; z-index: 3; background: #07201a; display: flex; flex-direction: column; }
+  .slides canvas { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  .slides .sbar { display: flex; gap: 12px; align-items: center; padding: 8px 16px; color: #a9c7b6; font-size: .9rem; }
+  .expect { background: rgba(255,255,255,.06); border-radius: var(--r-md); padding: 18px 22px; margin-bottom: 26px; max-width: 40em; }
+  .expect .q { color: #a9c7b6; }
+  .expect .a { font-family: var(--serif); font-size: 1.6rem; margin-top: 4px; }
+  .stage .tags { max-width: 40em; margin-bottom: 26px; }
+  .stage .tag { color: var(--ink); }
+  .stage .tag::before { background: var(--night); }
+  .stage > :not(canvas):not(.slides) { position: relative; z-index: 1; }
+  .tag.back { background: #1a5040; border-color: #2a6a55; color: #a9c7b6; }
+  .tag.back .txt { font-family: var(--sans); font-size: 1rem; }
+  .tag.fresh { animation: flip .7s cubic-bezier(.2,.8,.2,1); transform-origin: top center; }
+  @keyframes flip { from { transform: perspective(800px) rotateX(-95deg); opacity: 0; } to { transform: perspective(800px) rotateX(0) rotate(var(--rot)); opacity: 1; } }
+  .santa-reveal { font-family: var(--serif); font-weight: 900; font-size: clamp(2.6rem, 7vw, 5rem); color: var(--gold-light); text-shadow: 0 0 30px rgba(242,199,92,.5); line-height: 1.1; margin: 4px 0 26px; }
+  .santa-reveal.fresh { animation: pop .6s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .rail { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="title" id="title">主持頁</span>
+  <div class="seg" role="group" aria-label="段落">
+    <button data-seg="share" aria-pressed="true">近況分享</button>
+    <button data-seg="gift" aria-pressed="false">拆禮物</button>
+  </div>
+  <span class="rehearsal" id="rehearsal" hidden>彩排模式：活動還沒開始</span>
+  <span class="spacer"></span>
+  <a class="btn small ghost-light" id="meet" target="_blank" rel="noopener noreferrer" hidden>加入會議</a>
+  <a class="btn small ghost-light" id="back">回管理頁</a>
+</div>
+<div class="layout">
+  <nav class="rail" aria-label="順序">
+    <ol id="order"></ol>
+    <div class="rail-actions"><button class="btn small ghost-light" id="shuffle">重新抽順序</button></div>
+  </nav>
+  <section class="stage" id="stage" aria-live="polite"><p>載入中…</p></section>
+</div>
+<script src="/vendor/pdfjs/pdf.min.js"></script>
+<script type="module" src="/js/live.js"></script>
+</body>
+</html>
